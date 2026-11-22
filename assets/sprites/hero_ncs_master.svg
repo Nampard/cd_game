@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bg_n" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#bg_n)" stroke="#fbbf24" stroke-width="3.5"/>
+  <!-- 마스터 망토 & 황금 아머 -->
+  <path d="M28 98 L38 60 L82 60 L92 98 Z" fill="#be185d" stroke="#500724" stroke-width="2.5"/>
+  <rect x="40" y="62" width="40" height="36" rx="8" fill="#fbbf24" stroke="#78350f" stroke-width="2.5"/>
+  <text x="60" y="85" font-size="12" font-weight="900" fill="#78350f" text-anchor="middle">NCS</text>
+  <!-- 얼굴 & 마스터 왕관 -->
+  <circle cx="60" cy="44" r="18" fill="#fed7aa" stroke="#78350f" stroke-width="2.5"/>
+  <polygon points="40,34 45,16 55,27 60,14 65,27 75,16 80,34" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+  <circle cx="60" cy="24" r="3" fill="#f43f5e"/>
+  <circle cx="54" cy="44" r="2.8" fill="#be185d"/>
+  <circle cx="66" cy="44" r="2.8" fill="#be185d"/>
+  <path d="M54 52 Q60 57 66 52" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- NCS 황금 홀 -->
+  <rect x="90" y="46" width="6" height="48" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+  <polygon points="93,22 104,35 93,48 82,35" fill="#38bdf8" stroke="#fef08a" stroke-width="2.2"/>
+</svg>

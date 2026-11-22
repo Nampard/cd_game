@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="54" fill="#2e1065" stroke="#8b5cf6" stroke-width="3.5"/>
+  <ellipse cx="60" cy="70" rx="36" ry="30" fill="#6d28d9" stroke="#1e1b4b" stroke-width="3"/>
+  <circle cx="46" cy="58" r="7" fill="#ddd6fe"/><circle cx="46" cy="60" r="3" fill="#1e1b4b"/>
+  <circle cx="74" cy="58" r="7" fill="#ddd6fe"/><circle cx="74" cy="60" r="3" fill="#1e1b4b"/>
+  <line x1="38" y1="53" x2="54" y2="56" stroke="#1e1b4b" stroke-width="3.5"/>
+  <line x1="82" y1="53" x2="66" y2="56" stroke="#1e1b4b" stroke-width="3.5"/>
+  <ellipse cx="60" cy="76" rx="12" ry="7" fill="#1e1b4b"/>
+  <text x="86" y="34" font-size="18" font-weight="900" fill="#c4b5fd">Zzz</text>
+</svg>

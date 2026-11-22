@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bg_c" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#bg_c)" stroke="#a855f7" stroke-width="3"/>
+  <!-- 상담교사 케이프 로브 -->
+  <path d="M34 98 L42 62 L78 62 L86 98 Z" fill="#7e22ce" stroke="#3b0764" stroke-width="2.5"/>
+  <path d="M55 62 L65 62 L63 98 L57 98 Z" fill="#f3e8ff"/>
+  <!-- 얼굴 & 학사모/베레모 -->
+  <circle cx="60" cy="44" r="18" fill="#fed7aa" stroke="#3b0764" stroke-width="2.5"/>
+  <polygon points="60,16 88,28 60,38 32,28" fill="#581c87" stroke="#f3e8ff" stroke-width="1.8"/>
+  <line x1="84" y1="29" x2="84" y2="43" stroke="#fbbf24" stroke-width="2.5"/>
+  <circle cx="54" cy="44" r="2.5" fill="#1e293b"/>
+  <circle cx="66" cy="44" r="2.5" fill="#1e293b"/>
+  <path d="M54 51 Q60 56 66 51" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- 진로 나침반 스태프 -->
+  <rect x="88" y="48" width="5" height="46" rx="2" fill="#d8b4fe" stroke="#3b0764" stroke-width="1.8"/>
+  <circle cx="90.5" cy="40" r="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+  <polygon points="90.5,30 94,40 90.5,50 87,40" fill="#ec4899"/>
+</svg>

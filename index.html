@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>커리어 디펜더즈: 슬롯 워즈 — 2022 개정 성공적인 직업생활</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 상단 전술 콘솔 헤더 -->
+  <header class="top-header">
+    <div class="brand-title">
+      <span class="brand-badge">2022 개정 교육과정 · 성공적인 직업생활</span>
+      <h1>커리어 디펜더즈 <span class="brand-sub">SLOT WARS</span></h1>
+    </div>
+
+    <div class="header-stage-readout">
+      <span class="readout-label">현재 작전 구역</span>
+      <strong class="stage-pill" id="currentStageTitle">STAGE 1 · Ⅰ. 일과 직업</strong>
+    </div>
+
+    <nav class="top-controls" aria-label="게임 메뉴">
+      <button class="btn-top" id="btnStageModal">
+        단원 스테이지 선택
+      </button>
+      <button class="btn-top" id="btnStudyModal">
+        교과 도감 · 오답노트 <span class="count-pill" id="wrongCountBadge">0</span>
+      </button>
+      <button class="btn-top" id="btnHeroGuideModal">
+        직업 영웅 편성표
+      </button>
+      <button class="btn-top" id="btnSoundToggle">
+        음향 켜짐
+      </button>
+    </nav>
+  </header>
+
+  <!-- 메인 워크스테이션 영역 -->
+  <main class="game-wrapper">
+    <!-- 전술 전장 모니터 (상단 기지 상태 HUD + 중앙 횡스크롤 캔버스 + 하단 전술명령 레일 통합) -->
+    <section class="battlefield-station" aria-label="전술 교전 모니터">
+      <!-- 상단 전황 계기판 -->
+      <div class="hud-bar">
+        <div class="base-stat ally">
+          <div class="base-label">
+            <span class="side-tag ally-tag">아군 본부</span>
+            <strong>드림 커리어 캠퍼스</strong>
+            <span class="unit-count-text" id="allyUnitCount">출격 0기</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div class="hp-bar-inner ally" id="allyHpBar"></div>
+            <div class="hp-text" id="allyHpText">1600 / 1600</div>
+          </div>
+        </div>
+
+        <div class="resource-strip" aria-label="보유 작전 자원">
+          <div class="res-cell spin-token">
+            <span class="res-label">슬롯 스핀 토큰</span>
+            <strong class="res-val"><span id="spinTokenText">3</span><small>개</small></strong>
+          </div>
+          <div class="res-cell coin">
+            <span class="res-label">커리어 자금</span>
+            <strong class="res-val"><span id="careerCoinText">150</span><small>G</small></strong>
+          </div>
+          <div class="res-cell combo">
+            <span class="res-label">연속 정답 · 3매치 확률</span>
+            <strong class="res-val"><span id="quizComboText">0</span><small>콤보</small> <em id="jackpotRateText">20%</em></strong>
+          </div>
+        </div>
+
+        <div class="base-stat enemy">
+          <div class="base-label">
+            <span class="unit-count-text enemy-count" id="enemyUnitCount">적군 0기</span>
+            <strong id="enemyBaseName">무기력 슬럼프 괴수</strong>
+            <span class="side-tag enemy-tag">적 위협 기지</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div class="hp-bar-inner enemy" id="enemyHpBar"></div>
+            <div class="hp-text" id="enemyHpText">1200 / 1200</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 캔버스 뷰포트 -->
+      <div class="battlefield-viewport">
+        <canvas id="battleCanvas" width="1360" height="185"></canvas>
+      </div>
+
+      <!-- 하단 전술 명령 레일 -->
+      <div class="tactical-rail">
+        <div class="battle-btn-group">
+          <button class="btn-tactical" id="btnQuickGuard">
+            <span class="tactical-title">긴급 안전관리자 투입</span>
+            <span class="tactical-cost">100G</span>
+          </button>
+          <button class="btn-tactical" id="btnUpgradeBase">
+            <span class="tactical-title">전군 직무역량 강화 <small>Lv.<span id="upgradeLvText">1</span></small></span>
+            <span class="tactical-cost">150G · 공/체 +15%</span>
+          </button>
+        </div>
+
+        <div class="tactical-hint">
+          영웅 조합 시너지(안전+노무 / AI+창업 / 상담+NCS)가 발동되면 전장 상단에 실시간 버프가 점등됩니다.
+        </div>
+
+        <div class="battle-btn-group">
+          <button class="btn-tactical cannon" id="btnBaseCannon" disabled>
+            <span class="tactical-title">노동청 특별근로감독 시정명령 포격</span>
+            <span class="tactical-cost" id="cannonChargeText">0/3 충전</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 듀얼 콘솔: 좌측 기계식 슬롯머신 데크 + 우측 NCS 직무능력 퀴즈 시험지 -->
+    <section class="command-deck">
+      <!-- 좌측: 아케이드 슬롯머신 하드웨어 유닛 -->
+      <aside class="slot-panel" aria-label="직업 영웅 슬롯머신">
+        <div class="slot-header">
+          <div>
+            <span class="console-serial">UNIT DEPLOYMENT REEL · MK-22</span>
+            <h2 class="panel-title">직업 영웅 슬롯 소환기</h2>
+          </div>
+          <div class="payout-pills" id="slotBonusTag">
+            <span>3일치: ★3 챔피언</span>
+            <span>2일치: ★2+지원</span>
+            <span>일반: 2인 분대</span>
+          </div>
+        </div>
+
+        <div class="slot-machine-frame" id="slotFrame">
+          <div class="reel-payline-marker" aria-hidden="true"></div>
+          <div class="reels-grid">
+            <div class="reel-box" id="reel0">
+              <img class="reel-sprite" src="assets/sprites/hero_safety.svg" alt="산업안전관리자" />
+              <div class="reel-name">산업안전관리자</div>
+              <div class="reel-role">근접 탱커 · 보호막</div>
+            </div>
+            <div class="reel-box" id="reel1">
+              <img class="reel-sprite" src="assets/sprites/hero_labor.svg" alt="공인노무사" />
+              <div class="reel-name">공인노무사</div>
+              <div class="reel-role">중거리 딜러 · 기절</div>
+            </div>
+            <div class="reel-box" id="reel2">
+              <img class="reel-sprite" src="assets/sprites/hero_ai_eng.svg" alt="AI 엔지니어" />
+              <div class="reel-name">AI 엔지니어</div>
+              <div class="reel-role">원거리 광역 레이저</div>
+            </div>
+          </div>
+          <div class="slot-result-banner" id="slotResultBanner">
+            우측 문제를 풀어 스핀 토큰을 확보한 뒤 슬롯을 가동하세요.
+          </div>
+        </div>
+
+        <div class="slot-actions">
+          <button class="btn-spin" id="btnSpinOnce">
+            <kbd class="keycap">S</kbd>
+            <span>슬롯 1회 가동</span>
+            <small>토큰 1</small>
+          </button>
+          <button class="btn-spin multi" id="btnSpinTriple">
+            <span>3연속 하이퍼 가동</span>
+            <small>토큰 3 · ★3 확정</small>
+          </button>
+        </div>
+
+        <!-- 6종 직업 영웅 편성 로스터 -->
+        <div class="roster-section">
+          <div class="roster-header">
+            <span>출격 가능 직업 영웅 (클릭 시 상세 스탯)</span>
+          </div>
+          <div class="hero-roster-strip" id="heroRosterStrip"></div>
+        </div>
+      </aside>
+
+      <!-- 우측: 2022 개정 교육과정 NCS 직무능력 평가 시험지 콘솔 -->
+      <section class="quiz-panel" aria-label="성공적인 직업생활 문제 풀이">
+        <div class="quiz-sheet-header">
+          <div class="quiz-tags">
+            <span class="tag-standard" id="quizStandardTag">[성직 01-01]</span>
+            <span class="tag-keyword" id="quizKeywordTag">핵심: 직업의 성립 요건</span>
+            <button type="button" class="tag-mode-switch" id="quizFilterIndicator">
+              1단원 집중 출제 중 (전 단원 전환)
+            </button>
+          </div>
+          <div class="quiz-reward-hint">
+            정답 시 <strong>스핀 토큰 +1~2</strong> · <strong>자금 +80G</strong> · <strong>포격 충전 +1</strong>
+          </div>
+        </div>
+
+        <div class="quiz-question-box" id="quizQuestionText">
+          문항 데이터를 불러오는 중입니다...
+        </div>
+
+        <div class="quiz-options-grid" id="quizOptionsGrid"></div>
+
+        <div class="quiz-feedback-bar">
+          <div class="feedback-text" id="quizFeedbackText">
+            키보드 숫자키 <kbd>1</kbd>~<kbd>4</kbd>로 답안을 즉시 선택하고, <kbd>Space</kbd>로 다음 문항을 출제할 수 있습니다.
+          </div>
+          <button class="btn-next-quiz" id="btnNextQuiz" style="display:none;">
+            다음 문항 출제 <kbd class="keycap-light">Space</kbd>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 모달 1: 단원별 스테이지 선택 -->
+  <div class="modal-backdrop hidden" id="stageModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">2022 개정 교육과정 6대 대단원</span>
+          <h2>작전 스테이지 및 출제 범위 선택</h2>
+        </div>
+        <button class="btn-close-modal" data-close="stageModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-toolbar">
+          <p>도전할 대단원 스테이지를 선택하세요. 각 단원의 핵심 개념을 가로막는 보스가 등장합니다.</p>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chkAllUnitsQuiz" />
+            <span>전 단원 통합 모드로 문제 출제하기</span>
+          </label>
+        </div>
+        <div class="stage-grid" id="stageSelectGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 교과 개념 도감 및 오답노트 -->
+  <div class="modal-backdrop hidden" id="studyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">성취기준별 핵심 개념 및 해설</span>
+          <h2>성공적인 직업생활 교과 도감 · 오답노트</h2>
+        </div>
+        <button class="btn-close-modal" data-close="studyModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-tabs" id="studyFilterTabs"></div>
+        <div class="study-list" id="studyListContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 3: 직업 영웅 도감 & 슬롯 확률표 -->
+  <div class="modal-backdrop hidden" id="heroGuideModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">교과 연계 유닛 명세 및 시너지</span>
+          <h2>직업 영웅 편성표 · 슬롯 매치 규칙</h2>
+        </div>
+        <button class="btn-close-modal" data-close="heroGuideModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="heroGuideBody"></div>
+    </div>
+  </div>
+
+  <!-- 모달 4: 스테이지 승리 / 패배 결과 -->
+  <div class="modal-backdrop hidden" id="resultModal">
+    <div class="modal-card modal-result">
+      <div class="modal-header">
+        <h2 id="resultModalTitle">스테이지 작전 완료</h2>
+        <button class="btn-close-modal" data-close="resultModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body result-body">
+        <div id="resultModalEmoji" class="result-badge-icon">🏆</div>
+        <p id="resultModalDesc" class="result-desc"></p>
+        <div id="resultModalStats" class="result-stats-box"></div>
+        <div class="result-actions">
+          <button class="btn-spin" id="btnRetryStage">현재 스테이지 재도전</button>
+          <button class="btn-spin multi" id="btnNextStage">다음 단원 스테이지로 이동</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/curriculum_quiz.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
