@@ -28,7 +28,7 @@
 ```text
 /Users/nampard/project/gem_game/
 ├── agents.md                  # [본 문서] 에이전트 작업 규약 및 가이드라인
-├── adr.md                     # 아키텍처 및 사용자 기획 결정 기록 (ADR-001 ~ ADR-007)
+├── adr.md                     # 아키텍처 및 사용자 기획 결정 기록 (ADR-001 ~ ADR-009)
 ├── roadmap.md                 # 단계별 개발 로드맵 및 진행 현황
 ├── index.html                 # 메인 게임 엔트리 (별도 번들러 없이 즉시 실행 가능해야 함)
 ├── assets/
@@ -36,8 +36,10 @@
 ├── css/
 │   └── style.css              # 아케이드 워게임 UI, 슬롯머신 애니메이션, 반응형 스타일
 ├── js/
-│   ├── sprites.js             # 그래픽 에셋 로더 및 2D 다관절(보행·공격·피격) 캐릭터 애니메이션 렌더러
-│   └── game.js                # 60fps 횡스크롤 전투 엔진, 슬롯머신, 퀴즈 컨트롤러, 사운드 엔진
+│   ├── vendor/three.min.js    # Three.js r170 (file:// 실행용 클래식 스크립트, window.THREE)
+│   ├── battle3d.js            # Three.js 3D 디오라마 전장 렌더러, 절차적 영웅·적·보스 모델, 이펙트, 초상화 생성 (ADR-009)
+│   ├── sprites.js             # [레거시] 2D 관절 렌더러 — 현재 index.html에서 로드하지 않음
+│   └── game.js                # 60틱 고정 스텝 전투 규칙, 슬롯머신, OMR 퀴즈 컨트롤러, 사운드 엔진
 ├── scripts/
 │   ├── crawl_curriculum.py    # 2022 개정 교육과정 크롤러 및 퀴즈 데이터 빌더
 │   └── generate_assets.py     # 유닛·보스·기지 SVG 그래픽 에셋 생성 및 sprites.js 빌더
@@ -66,7 +68,8 @@
 1. **무의존성 즉시 실행 (Zero-Build Portability):**
    * 학교 실습실이나 학생 개인 PC에서 서버 구축 없이 [index.html](file:///Users/nampard/project/gem_game/index.html)만 열어도 모든 기능(전투, 퀴즈, 슬롯, 효과음, 오답노트)이 100% 동작해야 합니다 (`file://` 프로토콜 호환성 유지).
 2. **외부 에셋 의존성 최소화:**
-   * 이미지 깨짐이나 오디오 파일 누락을 방지하기 위해 캐릭터·이펙트는 Canvas 벡터/이모지 렌더링을 사용하고, 효과음은 Web Audio API 신디사이저(`SoundFX` 클래스)로 생성합니다.
+   * 이미지 깨짐이나 오디오 파일 누락을 방지하기 위해 캐릭터·이펙트는 Three.js 프리미티브로 절차적으로 생성하고(`js/battle3d.js`, 외부 모델·텍스처 파일 금지), 효과음은 Web Audio API 신디사이저(`SoundFX` 클래스)로 생성합니다.
+   * Three.js는 반드시 로컬 `js/vendor/three.min.js`(클래식 스크립트)로 로드합니다. ES 모듈(`type="module"`)이나 CDN 의존은 `file://` 실행을 깨뜨리므로 쓰지 않습니다.
 3. **구문 및 동작 검증 필수:**
    * JavaScript 파일 수정 후에는 반드시 구문 검사(예: JavaScriptCore `jsc -e "checkSyntax(...)"` 또는 브라우저 검증)를 수행하여 런타임 에러가 없음을 확인합니다.
 4. **문서 최신화 의무:**

@@ -81,7 +81,9 @@ python3 scripts/generate_assets.py
 ├── index.html                 # 메인 게임 엔트리
 ├── css/style.css              # 전술 콘솔 & NCS 시험지 하이브리드 UI 스타일
 ├── js/
-│   ├── sprites.js             # 그래픽 에셋 로더 및 2D 다관절 애니메이션 렌더러
+│   ├── battle3d.js            # Three.js 3D 디오라마 전장·유닛 렌더러
+│   ├── vendor/three.min.js    # Three.js r170 (file:// 실행용)
+│   ├── sprites.js             # [레거시] 2D 관절 렌더러 (현재 미사용)
 │   └── game.js                # 60fps 전투 엔진, 슬롯머신, 퀴즈 컨트롤러, Web Audio 사운드
 ├── assets/sprites/            # 직업 영웅 6종 및 단원 보스 6종 커스텀 SVG 에셋
 ├── data/                      # 구조화된 교육과정 퀴즈 데이터 (JSON / JS)
