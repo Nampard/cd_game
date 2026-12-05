@@ -1047,6 +1047,14 @@ kbd {
   .tactics { flex-direction: column; }
   .base-card { width: 44%; }
 }
+@media (max-width: 720px) {
+  .tactics { flex-direction: row; left: 8px; bottom: 8px; gap: 5px; }
+  .tac { padding: 5px 8px; }
+  .tac-name { font-size: 0.7rem; }
+  .cannon { right: 8px; bottom: 8px; padding: 6px 10px 6px 8px; }
+  .cannon-sub { display: none; }
+  .cannon-pips i { width: 7px; height: 18px; }
+}
 @media (max-width: 560px) {
   .layout { padding: 10px; }
   .topbar { padding: 10px; gap: 10px; }
